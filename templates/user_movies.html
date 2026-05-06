@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Movies for {{ user.name }} - MoviWeb App{% endblock %}
+
+{% block content %}
+    <h1>{{ user.name }}'s Movies</h1>
+    
+    <div class="actions">
+        <a href="{{ url_for('index') }}" class="btn">Back to Users</a>
+        <a href="{{ url_for('add_movie_get', user_id=user.id) }}" class="btn btn-add">Add Movie</a>
+    </div>
+    
+    <div class="movie-grid">
+        {% for movie in user.movies %}
+            <div class="movie-card">
+                {% if movie.poster_url %}
+                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">
+                {% endif %}
+                <h3>{{ movie.title }}</h3>
+                <p><strong>Year:</strong> {{ movie.year }}</p>
+                <p><strong>Directed by:</strong> {{ movie.director }}</p>
+                <div class="card-actions">
+                    <a href="{{ url_for('update_movie_get', user_id=user.id, movie_id=movie.id) }}" class="btn btn-edit">Edit</a>
+                    <form action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-delete" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
